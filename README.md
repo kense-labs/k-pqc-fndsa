@@ -1,6 +1,6 @@
 # k-pqc-fndsa
 
-K2004 · 紧凑格签名 · **v0.1.0** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
+K2004 · 紧凑格签名 · **v0.1.1** · K `>=0.8.5` · [MIT](LICENSE) · [生态目录](https://github.com/kense-labs/kense/tree/main/ecosystem)
 
 FIPS 206 FN-DSA (Falcon) NTRU 紧凑格签名：Z_12289[X]/(X^16+1) NTRU 方程 s1 = c - s2*h mod q 与严格 L2 范数界 ||s1||^2 + ||s2||^2 <= beta^2 校验。
 
@@ -11,7 +11,7 @@ FIPS 206 FN-DSA (Falcon) NTRU 紧凑格签名：Z_12289[X]/(X^16+1) NTRU 方程 
 在消费项目运行以下命令安装并锁定兼容版本，随后在源码中 `import pqc_fndsa;`：
 
 ```sh
-k add kense-labs/k-pqc-fndsa --version "^0.1.0"
+k add kense-labs/k-pqc-fndsa --version "^0.1.1"
 k lock
 k audit
 ```
