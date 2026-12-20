@@ -1,0 +1,8 @@
+{
+  "scope": "FIPS 206 FN-DSA (Falcon) NTRU 紧凑格签名：Z_12289[X]/(X^16+1) NTRU 方程 s1 = c - s2*h mod q 与严格 L2 范数界 ||s1||^2 + ||s2||^2 <= beta^2 校验。",
+  "domain": "维度参数 (256/512/1024/2048) x 签名短向量尺度 (0..2) x 篡改模式 (0=正常/1=篡改c/2=篡改s2/3=超L2界) 共 48 组状态。",
+  "mutant": [
+    "    if norm_sq > max_norm_sq {",
+    "    if norm_sq < max_norm_sq {"
+  ]
+}
