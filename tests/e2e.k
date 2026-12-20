@@ -22,5 +22,9 @@ fn main() {
     assert(pqc_fndsa::fndsa_diagnostic(bad.rc) == "unsupported FN-DSA degree N (must be 512 or 1024)");
     let r512_b = pqc_fndsa::make_test_case(512, 7, 4, 0);
     assert(r512_b.ok && r512_b.norm_sq == r512.norm_sq);
+    let t3 = pqc_fndsa::make_test_case(512, 7, 4, 3);
+    assert(!t3.ok && t3.rc == 2);
+    assert(pqc_fndsa::fndsa_diagnostic(3) == "non-canonical polynomial coefficient outside [0, 12289)");
+    assert(pqc_fndsa::fndsa_diagnostic(99) == "unknown fn-dsa error");
     print("E2E OK");
 }
