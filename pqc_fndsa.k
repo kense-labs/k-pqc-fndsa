@@ -28,7 +28,7 @@ fn fndsa_diagnostic(rc: i64) -> const u8[:] {
     return "unknown fn-dsa error";
 }
 
-fn params_for(n: i64) -> FnDsaParams {
+inline fn params_for(n: i64) -> FnDsaParams {
     if n == 512 {
         return FnDsaParams { n: 512, q: 12289, beta_sq_full: 34034726, beta_sq_ring: 1600, sig_max_bytes: 666, valid: true };
     }
@@ -39,7 +39,7 @@ fn params_for(n: i64) -> FnDsaParams {
 }
 
 // Verify NTRU compact signature: compute s1 = c - s2*h mod 12289 and check ||s1||^2 + ||s2||^2 <= bound
-fn verify_compact(n: i64, h: i64[16], c: i64[16], s2: i64[16]) -> FnVerifyResult {
+inline fn verify_compact(n: i64, h: i64[16], c: i64[16], s2: i64[16]) -> FnVerifyResult {
     let prm = params_for(n);
     if !prm.valid {
         return FnVerifyResult { ok: false, rc: 1, .. };
@@ -60,7 +60,7 @@ fn verify_compact(n: i64, h: i64[16], c: i64[16], s2: i64[16]) -> FnVerifyResult
 }
 
 // Helper to construct a valid short NTRU trapdoor signature pair (h, c, s2) where s1 + s2*h = c mod 12289
-fn make_test_case(n: i64, seed: i64, amp: i64, tamper_mode: i64) -> FnVerifyResult {
+inline fn make_test_case(n: i64, seed: i64, amp: i64, tamper_mode: i64) -> FnVerifyResult {
     let h = pqc_fndsa_core::gen_pub_h(seed);
     let s1 = pqc_fndsa_core::gen_short(seed, 17, amp);
     var s2 = pqc_fndsa_core::gen_short(seed, 31, amp);
